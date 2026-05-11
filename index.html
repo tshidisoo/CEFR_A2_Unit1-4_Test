@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2 English Language Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #243460;
+    --gold: #c8902a;
+    --gold-light: #e8b84b;
+    --cream: #faf8f3;
+    --cream-dark: #f0ece0;
+    --text: #1e1e1e;
+    --text-muted: #5a5a5a;
+    --border: #d4c9a8;
+    --correct: #2d6a4f;
+    --correct-bg: #d8f3dc;
+    --wrong: #922b21;
+    --wrong-bg: #fde8e8;
+    --section-gap: 3rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* HEADER */
+  .exam-header {
+    background: var(--navy);
+    color: white;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+  }
+  .exam-header .tag {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+  .exam-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .exam-header p {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    font-style: italic;
+  }
+  .exam-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+  }
+  .exam-meta span {
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+  .exam-meta strong { color: white; }
+
+  /* NAVIGATION */
+  .nav-bar {
+    background: var(--navy-mid);
+    padding: 0.75rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-btn {
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+  /* SECTION TITLE */
+  .section-block { margin-bottom: var(--section-gap); scroll-margin-top: 80px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-number {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .section-title .pts {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  /* INSTRUCTION BOX */
+  .instruction {
+    background: var(--cream-dark);
+    border-left: 3px solid var(--gold);
+    padding: 0.75rem 1rem;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* PASSAGE BOX */
+  .passage-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .passage-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .passage-box p { margin-bottom: 0.85rem; }
+  .passage-box p:last-child { margin-bottom: 0; }
+  .speaker { font-weight: 600; color: var(--navy); }
+
+  /* QUESTION */
+  .question-block {
+    margin-bottom: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .question-block.correct { border-left: 4px solid var(--correct); }
+  .question-block.wrong { border-left: 4px solid var(--wrong); }
+
+  .q-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    font-style: italic;
+  }
+  .q-text {
+    font-size: 15px;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .q-text strong { color: var(--navy); }
+
+  /* MULTIPLE CHOICE */
+  .options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-size: 14.5px;
+    padding: 0.55rem 0.75rem;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    transition: background 0.15s;
+  }
+  .option-label:hover { background: var(--cream-dark); }
+  .option-label input[type="radio"] { margin-top: 3px; flex-shrink: 0; }
+  .option-label.selected-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+  }
+  .option-label.selected-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: var(--wrong);
+  }
+  .option-label.reveal-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+  }
+
+  /* FILL IN THE BLANK */
+  .fill-input {
+    border: none;
+    border-bottom: 2px solid var(--navy);
+    background: transparent;
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    color: var(--text);
+    padding: 0.1rem 0.4rem;
+    min-width: 120px;
+    width: 160px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .fill-input:focus { border-color: var(--gold); }
+  .fill-input.correct-fill { border-color: var(--correct); color: var(--correct); }
+  .fill-input.wrong-fill { border-color: var(--wrong); color: var(--wrong); }
+
+  /* MATCHING */
+  .matching-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .match-left {
+    font-size: 14.5px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--cream-dark);
+  }
+  .match-select {
+    width: 100%;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    padding: 0.55rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+  }
+  .match-select:focus { border-color: var(--gold); }
+  .match-select.correct-fill { border-color: var(--correct); }
+  .match-select.wrong-fill { border-color: var(--wrong); }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 0.6rem;
+    font-size: 13px;
+    font-style: italic;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { color: var(--correct); }
+  .feedback.wrong { color: var(--wrong); }
+
+  /* SUBMIT / SCORE */
+  .btn-submit {
+    display: block;
+    margin: 2rem auto 0;
+    background: var(--navy);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    padding: 0.85rem 2.5rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: var(--gold); color: var(--navy); }
+
+  .score-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 3px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    margin-top: 2rem;
+    display: none;
+  }
+  .score-box.show { display: block; }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .score-label { font-size: 14px; opacity: 0.75; margin-top: 0.4rem; }
+
+  /* COMPOSITION */
+  .composition-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.75rem;
+  }
+  .topic-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+  .grammar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .grammar-tag {
+    font-size: 11.5px;
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    color: var(--text-muted);
+  }
+  .comp-textarea {
+    width: 100%;
+    min-height: 200px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    line-height: 1.8;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1rem;
+    resize: vertical;
+    outline: none;
+    color: var(--text);
+    background: var(--cream);
+  }
+  .comp-textarea:focus { border-color: var(--gold); }
+  .word-count { font-size: 12px; color: var(--text-muted); margin-top: 0.4rem; text-align: right; }
+
+  /* SPEAKING */
+  .speaking-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .speak-num {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .speak-content { flex: 1; }
+  .speak-q { font-size: 15px; margin-bottom: 0.4rem; }
+  .speak-hint { font-size: 12.5px; color: var(--text-muted); font-style: italic; }
+  .speak-tip {
+    background: var(--cream-dark);
+    border: 1px dashed var(--border);
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: var(--section-gap) 0;
+  }
+
+  @media (max-width: 600px) {
+    .exam-header h1 { font-size: 1.6rem; }
+    .matching-grid { grid-template-columns: 1fr; }
+    .exam-meta { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="exam-header">
+  <div class="tag">Official Assessment · Level A2</div>
+  <h1>English Language<br>Comprehensive Test</h1>
+  <p>Units 1–5 · Grammar, Reading, Listening, Writing &amp; Speaking</p>
+  <div class="exam-meta">
+    <span><strong>Grammar:</strong> 30 questions</span>
+    <span><strong>Reading:</strong> 10 questions</span>
+    <span><strong>Listening:</strong> 10 questions</span>
+    <span><strong>Total:</strong> 50 + Composition + Speaking</span>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="scrollTo('grammar')">Grammar (30)</button>
+  <button class="nav-btn" onclick="scrollTo('reading')">Reading (10)</button>
+  <button class="nav-btn" onclick="scrollTo('listening')">Listening (10)</button>
+  <button class="nav-btn" onclick="scrollTo('composition')">Composition</button>
+  <button class="nav-btn" onclick="scrollTo('speaking')">Speaking</button>
+</nav>
+
+<main class="container">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 1 — GRAMMAR                                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section-block" id="grammar">
+  <div class="section-title">
+    <div class="section-number">1</div>
+    <h2>Grammar</h2>
+    <span class="pts">30 points</span>
+  </div>
+
+  <!-- PART A: Multiple Choice -->
+  <div class="instruction">Part A — Multiple Choice: Choose the best answer (Questions 1–12).</div>
+
+  <!-- Q1 -->
+  <div class="question-block" id="qb1">
+    <div class="q-label">Question 1 · Present Perfect Simple</div>
+    <div class="q-text">She _____ to Japan twice. It's her favourite country.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q1" value="a"> a) went</label>
+      <label class="option-label"><input type="radio" name="q1" value="b"> b) has been</label>
+      <label class="option-label"><input type="radio" name="q1" value="c"> c) was</label>
+      <label class="option-label"><input type="radio" name="q1" value="d"> d) is going</label>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block" id="qb2">
+    <div class="q-label">Question 2 · Present Perfect with For/Since</div>
+    <div class="q-text">I have lived in this city _____ 2015.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q2" value="a"> a) for</label>
+      <label class="option-label"><input type="radio" name="q2" value="b"> b) since</label>
+      <label class="option-label"><input type="radio" name="q2" value="c"> c) ago</label>
+      <label class="option-label"><input type="radio" name="q2" value="d"> d) during</label>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block" id="qb3">
+    <div class="q-label">Question 3 · Past Simple vs Present Perfect</div>
+    <div class="q-text">We _____ our homework an hour ago.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q3" value="a"> a) have finished</label>
+      <label class="option-label"><input type="radio" name="q3" value="b"> b) finished</label>
+      <label class="option-label"><input type="radio" name="q3" value="c"> c) have finish</label>
+      <label class="option-label"><input type="radio" name="q3" value="d"> d) did finish</label>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block" id="qb4">
+    <div class="q-label">Question 4 · Future Forms</div>
+    <div class="q-text">Look at those dark clouds! It _____ rain soon.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q4" value="a"> a) will</label>
+      <label class="option-label"><input type="radio" name="q4" value="b"> b) is going to</label>
+      <label class="option-label"><input type="radio" name="q4" value="c"> c) is</label>
+      <label class="option-label"><input type="radio" name="q4" value="d"> d) would</label>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block" id="qb5">
+    <div class="q-label">Question 5 · Modal Verbs — Ability</div>
+    <div class="q-text">When she was five, she _____ read very well.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q5" value="a"> a) can</label>
+      <label class="option-label"><input type="radio" name="q5" value="b"> b) could</label>
+      <label class="option-label"><input type="radio" name="q5" value="c"> c) must</label>
+      <label class="option-label"><input type="radio" name="q5" value="d"> d) should</label>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-block" id="qb6">
+    <div class="q-label">Question 6 · Modal Verbs — Obligation</div>
+    <div class="q-text">You _____ wear a seatbelt in a car. It's the law.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q6" value="a"> a) don't have to</label>
+      <label class="option-label"><input type="radio" name="q6" value="b"> b) mustn't</label>
+      <label class="option-label"><input type="radio" name="q6" value="c"> c) must</label>
+      <label class="option-label"><input type="radio" name="q6" value="d"> d) might</label>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-block" id="qb7">
+    <div class="q-label">Question 7 · Modal Verbs — Possibility</div>
+    <div class="q-text">I'm not sure where Tom is. He _____ be at the library.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q7" value="a"> a) must</label>
+      <label class="option-label"><input type="radio" name="q7" value="b"> b) might</label>
+      <label class="option-label"><input type="radio" name="q7" value="c"> c) will</label>
+      <label class="option-label"><input type="radio" name="q7" value="d"> d) should</label>
+    </div>
+    <div class="feedback" id="fb7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-block" id="qb8">
+    <div class="q-label">Question 8 · Question Formation</div>
+    <div class="q-text">Which sentence is correct?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q8" value="a"> a) Who did call you last night?</label>
+      <label class="option-label"><input type="radio" name="q8" value="b"> b) Who called you last night?</label>
+      <label class="option-label"><input type="radio" name="q8" value="c"> c) Who you called last night?</label>
+      <label class="option-label"><input type="radio" name="q8" value="d"> d) Who calls you last night?</label>
+    </div>
+    <div class="feedback" id="fb8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-block" id="qb9">
+    <div class="q-label">Question 9 · Indirect Questions</div>
+    <div class="q-text">Could you tell me _____?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q9" value="a"> a) where is the station</label>
+      <label class="option-label"><input type="radio" name="q9" value="b"> b) where the station is</label>
+      <label class="option-label"><input type="radio" name="q9" value="c"> c) where is the station located at</label>
+      <label class="option-label"><input type="radio" name="q9" value="d"> d) where does the station is</label>
+    </div>
+    <div class="feedback" id="fb9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-block" id="qb10">
+    <div class="q-label">Question 10 · Reflexive Pronouns</div>
+    <div class="q-text">He painted the whole house _____ — he didn't ask anyone for help.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q10" value="a"> a) by him</label>
+      <label class="option-label"><input type="radio" name="q10" value="b"> b) himself</label>
+      <label class="option-label"><input type="radio" name="q10" value="c"> c) hisself</label>
+      <label class="option-label"><input type="radio" name="q10" value="d"> d) by himself own</label>
+    </div>
+    <div class="feedback" id="fb10"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-block" id="qb11">
+    <div class="q-label">Question 11 · Quantifiers</div>
+    <div class="q-text">There isn't _____ time left. We must hurry!</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q11" value="a"> a) many</label>
+      <label class="option-label"><input type="radio" name="q11" value="b"> b) much</label>
+      <label class="option-label"><input type="radio" name="q11" value="c"> c) few</label>
+      <label class="option-label"><input type="radio" name="q11" value="d"> d) a few</label>
+    </div>
+    <div class="feedback" id="fb11"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-block" id="qb12">
+    <div class="q-label">Question 12 · Comparatives</div>
+    <div class="q-text">This test is _____ than the last one.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q12" value="a"> a) more difficult</label>
+      <label class="option-label"><input type="radio" name="q12" value="b"> b) difficulter</label>
+      <label class="option-label"><input type="radio" name="q12" value="c"> c) most difficult</label>
+      <label class="option-label"><input type="radio" name="q12" value="d"> d) the most difficult</label>
+    </div>
+    <div class="feedback" id="fb12"></div>
+  </div>
+
+  <!-- PART B: Fill in the Blank -->
+  <div class="instruction" style="margin-top:2rem">Part B — Fill in the Blank: Complete each sentence with the correct word or phrase (Questions 13–22).</div>
+
+  <div class="question-block" id="qb13">
+    <div class="q-label">Question 13 · Present Perfect Simple</div>
+    <div class="q-text">Have you <strong>ever</strong> <input class="fill-input" id="f13" placeholder="eat/eaten/ate"> sushi? (eat)</div>
+    <div class="feedback" id="fb13"></div>
+  </div>
+
+  <div class="question-block" id="qb14">
+    <div class="q-label">Question 14 · For / Since</div>
+    <div class="q-text">She has been a doctor <input class="fill-input" id="f14" placeholder="for/since"> ten years.</div>
+    <div class="feedback" id="fb14"></div>
+  </div>
+
+  <div class="question-block" id="qb15">
+    <div class="q-label">Question 15 · Past Simple vs Present Perfect</div>
+    <div class="q-text">I <input class="fill-input" id="f15" placeholder="have seen/saw"> that film last Friday. It was great.</div>
+    <div class="feedback" id="fb15"></div>
+  </div>
+
+  <div class="question-block" id="qb16">
+    <div class="q-label">Question 16 · Future — Will</div>
+    <div class="q-text">Don't worry. I <input class="fill-input" id="f16" placeholder="will help / am going to"> help you carry those bags.</div>
+    <div class="feedback" id="fb16"></div>
+  </div>
+
+  <div class="question-block" id="qb17">
+    <div class="q-label">Question 17 · Modal — Advice</div>
+    <div class="q-text">You look tired. You <input class="fill-input" id="f17" placeholder="should/must"> go to bed earlier.</div>
+    <div class="feedback" id="fb17"></div>
+  </div>
+
+  <div class="question-block" id="qb18">
+    <div class="q-label">Question 18 · Modal — Prohibition</div>
+    <div class="q-text">You <input class="fill-input" id="f18" placeholder="mustn't"> touch that wire. It's dangerous!</div>
+    <div class="feedback" id="fb18"></div>
+  </div>
+
+  <div class="question-block" id="qb19">
+    <div class="q-label">Question 19 · Tag Question</div>
+    <div class="q-text">She has already finished, <input class="fill-input" id="f19" placeholder="hasn't she?"> ?</div>
+    <div class="feedback" id="fb19"></div>
+  </div>
+
+  <div class="question-block" id="qb20">
+    <div class="q-label">Question 20 · Indefinite Pronouns</div>
+    <div class="q-text">Is there <input class="fill-input" id="f20" placeholder="anyone"> in the room? I thought I heard a noise.</div>
+    <div class="feedback" id="fb20"></div>
+  </div>
+
+  <div class="question-block" id="qb21">
+    <div class="q-label">Question 21 · Paired Conjunctions</div>
+    <div class="q-text"><input class="fill-input" id="f21" placeholder="Neither"> Emma nor her brother likes spicy food.</div>
+    <div class="feedback" id="fb21"></div>
+  </div>
+
+  <div class="question-block" id="qb22">
+    <div class="q-label">Question 22 · Superlatives</div>
+    <div class="q-text">Mount Everest is <input class="fill-input" id="f22" placeholder="the highest"> mountain in the world. (high)</div>
+    <div class="feedback" id="fb22"></div>
+  </div>
+
+  <!-- PART C: Matching -->
+  <div class="instruction" style="margin-top:2rem">Part C — Matching: Match each sentence beginning (left) with the correct ending (right) (Questions 23–30).</div>
+
+  <div class="question-block" id="qb23">
+    <div class="q-label">Question 23</div>
+    <div class="q-text">She has worked here…</div>
+    <select class="match-select" id="m23">
+      <option value="">— Choose —</option>
+      <option value="a">a) since she was a student.</option>
+      <option value="b">b) for ten years ago.</option>
+      <option value="c">c) yet.</option>
+      <option value="d">d) already visit Paris.</option>
+    </select>
+    <div class="feedback" id="fb23"></div>
+  </div>
+
+  <div class="question-block" id="qb24">
+    <div class="q-label">Question 24</div>
+    <div class="q-text">Could you tell me…</div>
+    <select class="match-select" id="m24">
+      <option value="">— Choose —</option>
+      <option value="a">a) what time does the bus leave?</option>
+      <option value="b">b) what time the bus leaves?</option>
+      <option value="c">c) when leaves the bus?</option>
+      <option value="d">d) the bus leave what time?</option>
+    </select>
+    <div class="feedback" id="fb24"></div>
+  </div>
+
+  <div class="question-block" id="qb25">
+    <div class="q-label">Question 25</div>
+    <div class="q-text">You don't have to…</div>
+    <select class="match-select" id="m25">
+      <option value="">— Choose —</option>
+      <option value="a">a) come if you don't want to.</option>
+      <option value="b">b) smoke in the hospital.</option>
+      <option value="c">c) speak three languages to get the job.</option>
+      <option value="d">d) Both a and c are correct.</option>
+    </select>
+    <div class="feedback" id="fb25"></div>
+  </div>
+
+  <div class="question-block" id="qb26">
+    <div class="q-label">Question 26</div>
+    <div class="q-text">Both my parents…</div>
+    <select class="match-select" id="m26">
+      <option value="">— Choose —</option>
+      <option value="a">a) and my sister are doctors.</option>
+      <option value="b">b) or my sister are doctors.</option>
+      <option value="c">c) nor my sister is a doctor.</option>
+      <option value="d">d) nor my sister are doctors.</option>
+    </select>
+    <div class="feedback" id="fb26"></div>
+  </div>
+
+  <div class="question-block" id="qb27">
+    <div class="q-label">Question 27</div>
+    <div class="q-text">He's much taller…</div>
+    <select class="match-select" id="m27">
+      <option value="">— Choose —</option>
+      <option value="a">a) as his brother.</option>
+      <option value="b">b) than his brother.</option>
+      <option value="c">c) that his brother.</option>
+      <option value="d">d) from his brother.</option>
+    </select>
+    <div class="feedback" id="fb27"></div>
+  </div>
+
+  <div class="question-block" id="qb28">
+    <div class="q-label">Question 28</div>
+    <div class="q-text">They cooked the dinner…</div>
+    <select class="match-select" id="m28">
+      <option value="">— Choose —</option>
+      <option value="a">a) by themselves.</option>
+      <option value="b">b) by theirselves.</option>
+      <option value="c">c) by ourself.</option>
+      <option value="d">d) by their own.</option>
+    </select>
+    <div class="feedback" id="fb28"></div>
+  </div>
+
+  <div class="question-block" id="qb29">
+    <div class="q-label">Question 29</div>
+    <div class="q-text">I've never met…</div>
+    <select class="match-select" id="m29">
+      <option value="">— Choose —</option>
+      <option value="a">a) someone so interesting before!</option>
+      <option value="b">b) anyone so interesting before!</option>
+      <option value="c">c) no one so interesting before!</option>
+      <option value="d">d) everyone so interesting before!</option>
+    </select>
+    <div class="feedback" id="fb29"></div>
+  </div>
+
+  <div class="question-block" id="qb30">
+    <div class="q-label">Question 30</div>
+    <div class="q-text">The train departs at 9 a.m., …</div>
+    <select class="match-select" id="m30">
+      <option value="">— Choose —</option>
+      <option value="a">a">a) doesn't it?</option>
+      <option value="b">b) isn't it?</option>
+      <option value="c">c) does it?</option>
+      <option value="d">d) did it?</option>
+    </select>
+    <div class="feedback" id="fb30"></div>
+  </div>
+
+  <button class="btn-submit" onclick="gradeGrammar()">Check Grammar Answers</button>
+  <div class="score-box" id="grammar-score">
+    <div class="score-big" id="grammar-score-num">—</div>
+    <div class="score-label">out of 30 correct</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 2 — READING                                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section-block" id="reading">
+  <div class="section-title">
+    <div class="section-number">2</div>
+    <h2>Reading Comprehension</h2>
+    <span class="pts">10 points</span>
+  </div>
+
+  <div class="instruction">Read the conversation carefully, then answer the comprehension and vocabulary questions below.</div>
+
+  <div class="passage-box">
+    <h3>A Conversation Between Friends: Planning a Trip</h3>
+    <p><span class="speaker">Maya:</span> Hey, Daniel! Have you ever been to Portugal? I've just booked a flight there and I'm so excited!</p>
+    <p><span class="speaker">Daniel:</span> Really? No, I haven't, but I've always wanted to go. How long are you going for?</p>
+    <p><span class="speaker">Maya:</span> Ten days. I've been planning this trip since last January. I've already looked up all the best places to visit.</p>
+    <p><span class="speaker">Daniel:</span> That's amazing! What are you going to do there?</p>
+    <p><span class="speaker">Maya:</span> Well, I'm visiting Lisbon first. There are so many museums and historic neighbourhoods. I've read that the food is much better than anything I've tried before. Both the seafood and the pastries are supposed to be incredible.</p>
+    <p><span class="speaker">Daniel:</span> You should try the "pastel de nata" — it's a type of custard tart. I've heard it's the most famous pastry in the whole country.</p>
+    <p><span class="speaker">Maya:</span> Oh, I've already added it to my list! Then I'm travelling south to the Algarve for a few days. The beaches there are far more beautiful than the ones near here.</p>
+    <p><span class="speaker">Daniel:</span> How are you getting around? Are you renting a car?</p>
+    <p><span class="speaker">Maya:</span> I might rent one, or I could take trains. I haven't decided yet. Do you know if trains are reliable in Portugal?</p>
+    <p><span class="speaker">Daniel:</span> I think they're quite good in the cities, but you'd probably need a car for the countryside. Could you tell me when you're leaving? Maybe I could join you for a few days!</p>
+    <p><span class="speaker">Maya:</span> I leave next Saturday! The flight departs at 6 a.m., so I have to be at the airport by 4. It's going to be a very early morning.</p>
+    <p><span class="speaker">Daniel:</span> Wow, that's soon. You should pack tonight, then. Don't forget a good raincoat — it might rain in Lisbon in the autumn.</p>
+    <p><span class="speaker">Maya:</span> I know, I've been checking the forecast. So far, there are only a few cloudy days, but the weather can change. I'm not worried though — neither the rain nor the cold will ruin my trip!</p>
+    <p><span class="speaker">Daniel:</span> Ha! That's the spirit. Have a fantastic time. I've never been as jealous of anyone as I am of you right now!</p>
+    <p><span class="speaker">Maya:</span> Come with me next time! We could both go. Wouldn't that be great?</p>
+    <p><span class="speaker">Daniel:</span> Absolutely. I'll start saving now. By the time you get back, I'll have already planned our next adventure together!</p>
+  </div>
+
+  <!-- Reading Comprehension Questions -->
+  <div class="instruction">Comprehension Questions (Questions R1–R7)</div>
+
+  <div class="question-block" id="rqb1">
+    <div class="q-label">R1 · Comprehension</div>
+    <div class="q-text">How long has Maya been planning the trip?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq1" value="a"> a) Since last week</label>
+      <label class="option-label"><input type="radio" name="rq1" value="b"> b) Since last January</label>
+      <label class="option-label"><input type="radio" name="rq1" value="c"> c) For two months</label>
+      <label class="option-label"><input type="radio" name="rq1" value="d"> d) For ten days</label>
+    </div>
+    <div class="feedback" id="rfb1"></div>
+  </div>
+
+  <div class="question-block" id="rqb2">
+    <div class="q-label">R2 · Comprehension</div>
+    <div class="q-text">What does Daniel suggest Maya try in Portugal?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq2" value="a"> a) A type of seafood soup</label>
+      <label class="option-label"><input type="radio" name="rq2" value="b"> b) A famous custard tart</label>
+      <label class="option-label"><input type="radio" name="rq2" value="c"> c) A traditional rice dish</label>
+      <label class="option-label"><input type="radio" name="rq2" value="d"> d) A local fish market</label>
+    </div>
+    <div class="feedback" id="rfb2"></div>
+  </div>
+
+  <div class="question-block" id="rqb3">
+    <div class="q-label">R3 · Comprehension</div>
+    <div class="q-text">What time does Maya's flight depart?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq3" value="a"> a) 4 a.m.</label>
+      <label class="option-label"><input type="radio" name="rq3" value="b"> b) 6 a.m.</label>
+      <label class="option-label"><input type="radio" name="rq3" value="c"> c) 7 a.m.</label>
+      <label class="option-label"><input type="radio" name="rq3" value="d"> d) 10 a.m.</label>
+    </div>
+    <div class="feedback" id="rfb3"></div>
+  </div>
+
+  <div class="question-block" id="rqb4">
+    <div class="q-label">R4 · Comprehension</div>
+    <div class="q-text">What is Maya's attitude towards the possibility of bad weather?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq4" value="a"> a) She is very worried about it.</label>
+      <label class="option-label"><input type="radio" name="rq4" value="b"> b) She hasn't thought about it.</label>
+      <label class="option-label"><input type="radio" name="rq4" value="c"> c) She is not worried; it won't ruin her trip.</label>
+      <label class="option-label"><input type="radio" name="rq4" value="d"> d) She plans to cancel if it rains.</label>
+    </div>
+    <div class="feedback" id="rfb4"></div>
+  </div>
+
+  <div class="question-block" id="rqb5">
+    <div class="q-label">R5 · Comprehension</div>
+    <div class="q-text">True or False: Daniel has visited Portugal before.</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq5" value="a"> a) True</label>
+      <label class="option-label"><input type="radio" name="rq5" value="b"> b) False</label>
+    </div>
+    <div class="feedback" id="rfb5"></div>
+  </div>
+
+  <div class="question-block" id="rqb6">
+    <div class="q-label">R6 · Comprehension</div>
+    <div class="q-text">What transport does Daniel recommend for the countryside?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq6" value="a"> a) Trains</label>
+      <label class="option-label"><input type="radio" name="rq6" value="b"> b) A rented car</label>
+      <label class="option-label"><input type="radio" name="rq6" value="c"> c) A taxi</label>
+      <label class="option-label"><input type="radio" name="rq6" value="d"> d) A bicycle</label>
+    </div>
+    <div class="feedback" id="rfb6"></div>
+  </div>
+
+  <div class="question-block" id="rqb7">
+    <div class="q-label">R7 · Comprehension</div>
+    <div class="q-text">What does Daniel say he will do while Maya is away?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq7" value="a"> a) He will buy a plane ticket to Portugal.</label>
+      <label class="option-label"><input type="radio" name="rq7" value="b"> b) He will start planning their next trip together.</label>
+      <label class="option-label"><input type="radio" name="rq7" value="c"> c) He will look for a cheaper flight.</label>
+      <label class="option-label"><input type="radio" name="rq7" value="d"> d) He will call Maya every day.</label>
+    </div>
+    <div class="feedback" id="rfb7"></div>
+  </div>
+
+  <!-- Reading Vocabulary -->
+  <div class="instruction" style="margin-top:1.5rem">Vocabulary Questions (Questions R8–R10)</div>
+
+  <div class="question-block" id="rqb8">
+    <div class="q-label">R8 · Vocabulary</div>
+    <div class="q-text">In the conversation, Maya says the beaches in the Algarve are "<strong>far more beautiful</strong>". The word <em>far</em> here is used to…</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq8" value="a"> a) refer to distance</label>
+      <label class="option-label"><input type="radio" name="rq8" value="b"> b) make the comparative stronger</label>
+      <label class="option-label"><input type="radio" name="rq8" value="c"> c) show uncertainty</label>
+      <label class="option-label"><input type="radio" name="rq8" value="d"> d) make a polite request</label>
+    </div>
+    <div class="feedback" id="rfb8"></div>
+  </div>
+
+  <div class="question-block" id="rqb9">
+    <div class="q-label">R9 · Vocabulary</div>
+    <div class="q-text">The word "<strong>reliable</strong>" (as used when talking about trains) is closest in meaning to…</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq9" value="a"> a) expensive</label>
+      <label class="option-label"><input type="radio" name="rq9" value="b"> b) fast</label>
+      <label class="option-label"><input type="radio" name="rq9" value="c"> c) dependable / trustworthy</label>
+      <label class="option-label"><input type="radio" name="rq9" value="d"> d) old-fashioned</label>
+    </div>
+    <div class="feedback" id="rfb9"></div>
+  </div>
+
+  <div class="question-block" id="rqb10">
+    <div class="q-label">R10 · Vocabulary</div>
+    <div class="q-text">Daniel says: "<strong>That's the spirit!</strong>" This expression means…</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="rq10" value="a"> a) I disagree with you.</label>
+      <label class="option-label"><input type="radio" name="rq10" value="b"> b) Well done, keep that positive attitude!</label>
+      <label class="option-label"><input type="radio" name="rq10" value="c"> c) You are being too optimistic.</label>
+      <label class="option-label"><input type="radio" name="rq10" value="d"> d) What do you mean?</label>
+    </div>
+    <div class="feedback" id="rfb10"></div>
+  </div>
+
+  <button class="btn-submit" onclick="gradeReading()">Check Reading Answers</button>
+  <div class="score-box" id="reading-score">
+    <div class="score-big" id="reading-score-num">—</div>
+    <div class="score-label">out of 10 correct</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 3 — LISTENING                                 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section-block" id="listening">
+  <div class="section-title">
+    <div class="section-number">3</div>
+    <h2>Listening Comprehension</h2>
+    <span class="pts">10 points</span>
+  </div>
+
+  <div class="instruction">Listen to the audio passage, then answer the questions below. (If using this test on paper, the teacher will read the passage aloud. The transcript is shown here for review.)</div>
+
+  <div class="passage-box">
+    <h3>Audio Transcript: "A Day in the Life of a City Vet"</h3>
+    
+  </div>
+
+  <!-- Listening Comprehension Questions -->
+  <div class="instruction">Comprehension Questions (Questions L1–L7)</div>
+
+  <div class="question-block" id="lqb1">
+    <div class="q-label">L1 · Comprehension</div>
+    <div class="q-text">How long has Dr. Marsh been a veterinarian?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq1" value="a"> a) Since 2012</label>
+      <label class="option-label"><input type="radio" name="lq1" value="b"> b) For fifteen years</label>
+      <label class="option-label"><input type="radio" name="lq1" value="c"> c) For five years</label>
+      <label class="option-label"><input type="radio" name="lq1" value="d"> d) Since she was a child</label>
+    </div>
+    <div class="feedback" id="lfb1"></div>
+  </div>
+
+  <div class="question-block" id="lqb2">
+    <div class="q-label">L2 · Comprehension</div>
+    <div class="q-text">How many patients does Dr. Marsh see in a typical week?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq2" value="a"> a) About thirty</label>
+      <label class="option-label"><input type="radio" name="lq2" value="b"> b) More than sixty</label>
+      <label class="option-label"><input type="radio" name="lq2" value="c"> c) Exactly one hundred</label>
+      <label class="option-label"><input type="radio" name="lq2" value="d"> d) About forty-five</label>
+    </div>
+    <div class="feedback" id="lfb2"></div>
+  </div>
+
+  <div class="question-block" id="lqb3">
+    <div class="q-label">L3 · Comprehension</div>
+    <div class="q-text">According to Dr. Marsh, what is the hardest part of her job?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq3" value="a"> a) Waking up early every morning</label>
+      <label class="option-label"><input type="radio" name="lq3" value="b"> b) When an animal is very ill and she cannot help much</label>
+      <label class="option-label"><input type="radio" name="lq3" value="c"> c) Attending international conferences</label>
+      <label class="option-label"><input type="radio" name="lq3" value="d"> d) Treating farm animals in bad weather</label>
+    </div>
+    <div class="feedback" id="lfb3"></div>
+  </div>
+
+  <div class="question-block" id="lqb4">
+    <div class="q-label">L4 · Comprehension</div>
+    <div class="q-text">Where did Dr. Marsh work before her current clinic?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq4" value="a"> a) At a large city hospital</label>
+      <label class="option-label"><input type="radio" name="lq4" value="b"> b) In another country</label>
+      <label class="option-label"><input type="radio" name="lq4" value="c"> c) In the countryside, treating farm animals</label>
+      <label class="option-label"><input type="radio" name="lq4" value="d"> d) At a zoo</label>
+    </div>
+    <div class="feedback" id="lfb4"></div>
+  </div>
+
+  <div class="question-block" id="lqb5">
+    <div class="q-label">L5 · Comprehension</div>
+    <div class="q-text">What has Dr. Marsh recently started doing in her free time?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq5" value="a"> a) Learning to paint</label>
+      <label class="option-label"><input type="radio" name="lq5" value="b"> b) Learning Turkish cuisine</label>
+      <label class="option-label"><input type="radio" name="lq5" value="c"> c) Learning to speak Turkish</label>
+      <label class="option-label"><input type="radio" name="lq5" value="d"> d) Going to the countryside on weekends</label>
+    </div>
+    <div class="feedback" id="lfb5"></div>
+  </div>
+
+  <div class="question-block" id="lqb6">
+    <div class="q-label">L6 · Comprehension</div>
+    <div class="q-text">What bothered Dr. Marsh the most about her countryside job?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq6" value="a"> a) The physical difficulty</label>
+      <label class="option-label"><input type="radio" name="lq6" value="b"> b) The early mornings</label>
+      <label class="option-label"><input type="radio" name="lq6" value="c"> c) Being away from her family</label>
+      <label class="option-label"><input type="radio" name="lq6" value="d"> d) The bad weather</label>
+    </div>
+    <div class="feedback" id="lfb6"></div>
+  </div>
+
+  <div class="question-block" id="lqb7">
+    <div class="q-label">L7 · Comprehension</div>
+    <div class="q-text">Which three qualities does Dr. Marsh say a future vet must have?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq7" value="a"> a) Patience, love of learning, readiness to work hard</label>
+      <label class="option-label"><input type="radio" name="lq7" value="b"> b) Speed, knowledge, confidence</label>
+      <label class="option-label"><input type="radio" name="lq7" value="c"> c) Courage, creativity, physical strength</label>
+      <label class="option-label"><input type="radio" name="lq7" value="d"> d) Experience, connections, good grades</label>
+    </div>
+    <div class="feedback" id="lfb7"></div>
+  </div>
+
+  <!-- Listening Vocabulary -->
+  <div class="instruction" style="margin-top:1.5rem">Vocabulary Questions (Questions L8–L10)</div>
+
+  <div class="question-block" id="lqb8">
+    <div class="q-label">L8 · Vocabulary</div>
+    <div class="q-text">Dr. Marsh says the countryside job was "<strong>far more demanding</strong> than city work". The word <em>demanding</em> means…</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq8" value="a"> a) relaxing and easy</label>
+      <label class="option-label"><input type="radio" name="lq8" value="b"> b) requiring a lot of effort and energy</label>
+      <label class="option-label"><input type="radio" name="lq8" value="c"> c) well-paid</label>
+      <label class="option-label"><input type="radio" name="lq8" value="d"> d) boring and repetitive</label>
+    </div>
+    <div class="feedback" id="lfb8"></div>
+  </div>
+
+  <div class="question-block" id="lqb9">
+    <div class="q-label">L9 · Vocabulary</div>
+    <div class="q-text">She says those visits make everything "<strong>worthwhile</strong>". This means the visits make the hard work feel…</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq9" value="a"> a) too difficult</label>
+      <label class="option-label"><input type="radio" name="lq9" value="b"> b) more expensive</label>
+      <label class="option-label"><input type="radio" name="lq9" value="c"> c) worth the effort; meaningful</label>
+      <label class="option-label"><input type="radio" name="lq9" value="d"> d) less important</label>
+    </div>
+    <div class="feedback" id="lfb9"></div>
+  </div>
+
+  <div class="question-block" id="lqb10">
+    <div class="q-label">L10 · Vocabulary</div>
+    <div class="q-text">Dr. Marsh says: "I have never <strong>regretted</strong> my choice." To regret something means to…</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="lq10" value="a"> a) feel sorry or sad about a past decision</label>
+      <label class="option-label"><input type="radio" name="lq10" value="b"> b) forget about a past event</label>
+      <label class="option-label"><input type="radio" name="lq10" value="c"> c) be proud of a past decision</label>
+      <label class="option-label"><input type="radio" name="lq10" value="d"> d) repeat something from the past</label>
+    </div>
+    <div class="feedback" id="lfb10"></div>
+  </div>
+
+  <button class="btn-submit" onclick="gradeListening()">Check Listening Answers</button>
+  <div class="score-box" id="listening-score">
+    <div class="score-big" id="listening-score-num">—</div>
+    <div class="score-label">out of 10 correct</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 4 — COMPOSITION                               -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section-block" id="composition">
+  <div class="section-title">
+    <div class="section-number">4</div>
+    <h2>Guided Composition</h2>
+    <span class="pts">20 points</span>
+  </div>
+
+  <div class="instruction">Write 120–150 words on the topic below. You must include examples of ALL the grammar points listed. Your teacher will mark this section.</div>
+
+  <div class="composition-card">
+    <div class="topic-badge">Writing Topic</div>
+    <div class="topic-title">"Describe someone you admire — a person who has achieved something impressive in their life."</div>
+
+    <p style="font-size:14px; color:var(--text-muted); margin-bottom:1rem;">You must include all of the following grammar structures in your composition:</p>
+    <div class="grammar-tags">
+      <span class="grammar-tag">Present Perfect Simple (have/has + p.p.)</span>
+      <span class="grammar-tag">For / Since</span>
+      <span class="grammar-tag">Past Simple</span>
+      <span class="grammar-tag">Will or Going to (future)</span>
+      <span class="grammar-tag">A modal verb (must / should / might / could)</span>
+      <span class="grammar-tag">An indirect question</span>
+      <span class="grammar-tag">A reflexive pronoun</span>
+      <span class="grammar-tag">A quantifier (much / many / a lot of / (a) few)</span>
+      <span class="grammar-tag">A paired conjunction (both...and / neither...nor / either...or)</span>
+      <span class="grammar-tag">A comparative or superlative</span>
+    </div>
+
+    <textarea class="comp-textarea" id="comp-text" placeholder="Start writing here…" oninput="updateWordCount()"></textarea>
+    <div class="word-count" id="word-count">0 / 150 words</div>
+
+    <div class="speak-tip" style="margin-top:1.25rem">
+      <strong>Marking criteria:</strong> Content &amp; ideas (5 pts) · Grammar accuracy &amp; variety (8 pts) · Vocabulary range (4 pts) · Organisation &amp; cohesion (3 pts)<br><br>
+      <strong>Example opening:</strong> <em>"I would like to tell you about my aunt, who has worked as a surgeon for more than twenty years. She trained by herself at one of the most competitive universities in the country…"</em>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 5 — SPEAKING                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section-block" id="speaking">
+  <div class="section-title">
+    <div class="section-number">5</div>
+    <h2>Speaking Assessment</h2>
+    <span class="pts">Teacher-marked</span>
+  </div>
+
+  <div class="instruction">The examiner will ask you these questions. Take your time and try to use a variety of grammar structures in your answers. Full sentences are always better than short answers.</div>
+
+  <div class="speaking-card">
+    <div class="speak-num">1</div>
+    <div class="speak-content">
+      <div class="speak-q">Can you tell me about something interesting you have done in your life? Have you ever visited another country or tried something new?</div>
+      <div class="speak-hint">Use: Present Perfect Simple / For or Since / Past Simple · e.g. "I have visited… I went there in… It was the most…"</div>
+    </div>
+  </div>
+
+  <div class="speaking-card">
+    <div class="speak-num">2</div>
+    <div class="speak-content">
+      <div class="speak-q">What are you going to do next weekend? Do you have any future plans or arrangements?</div>
+      <div class="speak-hint">Use: Going to / Will / Present Continuous for future · e.g. "I'm going to… I'll probably… On Saturday I'm meeting…"</div>
+    </div>
+  </div>
+
+  <div class="speaking-card">
+    <div class="speak-num">3</div>
+    <div class="speak-content">
+      <div class="speak-q">In your opinion, what should young people do to stay healthy? What must they avoid?</div>
+      <div class="speak-hint">Use: Should/Shouldn't · Must/Mustn't · Might/Could · e.g. "Young people should… They mustn't… They might also…"</div>
+    </div>
+  </div>
+
+  <div class="speaking-card">
+    <div class="speak-num">4</div>
+    <div class="speak-content">
+      <div class="speak-q">Imagine you are at a hotel. Ask the receptionist for information about breakfast and check-out time using polite, indirect questions.</div>
+      <div class="speak-hint">Use: Indirect questions · Could you tell me… / Do you know if… / Would you mind telling me… </div>
+    </div>
+  </div>
+
+  <div class="speaking-card">
+    <div class="speak-num">5</div>
+    <div class="speak-content">
+      <div class="speak-q">Compare two people you know — for example, two friends, or a parent and a sibling. How are they different? How are they similar?</div>
+      <div class="speak-hint">Use: Comparatives / Superlatives / As…as / Both…and / Neither…nor / Much / Many / A few</div>
+    </div>
+  </div>
+
+  <div class="speak-tip">
+    <strong>Examiner's marking guide:</strong><br>
+    · <strong>Fluency &amp; confidence</strong> — Does the student speak without too many long pauses?<br>
+    · <strong>Grammar accuracy</strong> — Are the target structures used correctly?<br>
+    · <strong>Vocabulary</strong> — Does the student use a variety of words beyond basic level?<br>
+    · <strong>Communication</strong> — Is the student's meaning clear and easy to follow?<br><br>
+    <em>Encourage the student to expand answers with reasons and examples. Follow-up prompts: "Why?" / "Can you give me an example?" / "And what about…?"</em>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ─── ANSWERS ───────────────────────────────────────────────
+const grammarAnswers = {
+  q1:'b', q2:'b', q3:'b', q4:'b', q5:'b',
+  q6:'c', q7:'b', q8:'b', q9:'b', q10:'b',
+  q11:'b', q12:'a',
+  f13:'eaten', f14:'for', f15:'saw', f16:'will help',
+  f17:'should', f18:"mustn't", f19:"hasn't she", f20:'anyone',
+  f21:'neither', f22:'the highest',
+  m23:'a', m24:'b', m25:'d', m26:'a', m27:'b', m28:'a', m29:'b', m30:'a'
+};
+const readingAnswers={rq1:'b',rq2:'b',rq3:'b',rq4:'c',rq5:'b',rq6:'b',rq7:'b',rq8:'b',rq9:'c',rq10:'b'};
+const listeningAnswers={lq1:'b',lq2:'b',lq3:'b',lq4:'c',lq5:'b',lq6:'c',lq7:'a',lq8:'b',lq9:'c',lq10:'a'};
+
+// ─── GRADE HELPERS ─────────────────────────────────────────
+function gradeRadio(name, correct, blockId, fbId) {
+  const selected = document.querySelector(`input[name="${name}"]:checked`);
+  const block = document.getElementById(blockId);
+  const fb = document.getElementById(fbId);
+  block.classList.remove('correct','wrong');
+  fb.className='feedback show';
+  if(!selected){ fb.className+=' wrong'; fb.textContent='⚠ No answer selected.'; return 0; }
+  const v = selected.value;
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{
+    const lbl=r.closest('label');
+    lbl.classList.remove('selected-correct','selected-wrong','reveal-correct');
+    if(r.value===correct) lbl.classList.add('reveal-correct');
+    if(r.checked && r.value===correct) lbl.classList.add('selected-correct');
+    if(r.checked && r.value!==correct) lbl.classList.add('selected-wrong');
+  });
+  if(v===correct){ block.classList.add('correct'); fb.className+=' correct'; fb.textContent='✓ Correct!'; return 1; }
+  else { block.classList.add('wrong'); fb.className+=' wrong'; fb.textContent='✗ Incorrect. The correct answer is: '+correct.toUpperCase(); return 0; }
+}
+
+function gradeFill(inputId, correct, blockId, fbId) {
+  const inp = document.getElementById(inputId);
+  const block = document.getElementById(blockId);
+  const fb = document.getElementById(fbId);
+  const val = (inp.value||'').trim().toLowerCase();
+  block.classList.remove('correct','wrong');
+  fb.className='feedback show';
+  // accept partial matches
+  const accepts = correct.toLowerCase().split('/').map(s=>s.trim());
+  const ok = accepts.some(a=>val===a || val.replace(/[?!.,]/g,'')===a.replace(/[?!.,]/g,''));
+  if(ok){ inp.className='fill-input correct-fill'; block.classList.add('correct'); fb.className+=' correct'; fb.textContent='✓ Correct!'; return 1; }
+  else { inp.className='fill-input wrong-fill'; block.classList.add('wrong'); fb.className+=' wrong'; fb.textContent=`✗ Incorrect. Expected: "${correct}"`; return 0; }
+}
+
+function gradeSelect(selectId, correct, blockId, fbId) {
+  const sel = document.getElementById(selectId);
+  const block = document.getElementById(blockId);
+  const fb = document.getElementById(fbId);
+  const val = sel.value;
+  block.classList.remove('correct','wrong');
+  fb.className='feedback show';
+  if(!val){ fb.className+=' wrong'; fb.textContent='⚠ No answer selected.'; return 0; }
+  if(val===correct){ sel.className='match-select correct-fill'; block.classList.add('correct'); fb.className+=' correct'; fb.textContent='✓ Correct!'; return 1; }
+  else { sel.className='match-select wrong-fill'; block.classList.add('wrong'); fb.className+=' wrong'; fb.textContent=`✗ Incorrect. Correct answer: ${correct.toUpperCase()}`; return 0; }
+}
+
+// ─── GRAMMAR ───────────────────────────────────────────────
+function gradeGrammar(){
+  let score=0;
+  const a=grammarAnswers;
+  score+=gradeRadio('q1',a.q1,'qb1','fb1');
+  score+=gradeRadio('q2',a.q2,'qb2','fb2');
+  score+=gradeRadio('q3',a.q3,'qb3','fb3');
+  score+=gradeRadio('q4',a.q4,'qb4','fb4');
+  score+=gradeRadio('q5',a.q5,'qb5','fb5');
+  score+=gradeRadio('q6',a.q6,'qb6','fb6');
+  score+=gradeRadio('q7',a.q7,'qb7','fb7');
+  score+=gradeRadio('q8',a.q8,'qb8','fb8');
+  score+=gradeRadio('q9',a.q9,'qb9','fb9');
+  score+=gradeRadio('q10',a.q10,'qb10','fb10');
+  score+=gradeRadio('q11',a.q11,'qb11','fb11');
+  score+=gradeRadio('q12',a.q12,'qb12','fb12');
+  score+=gradeFill('f13',a.f13,'qb13','fb13');
+  score+=gradeFill('f14',a.f14,'qb14','fb14');
+  score+=gradeFill('f15',a.f15,'qb15','fb15');
+  score+=gradeFill('f16',a.f16,'qb16','fb16');
+  score+=gradeFill('f17',a.f17,'qb17','fb17');
+  score+=gradeFill('f18',a.f18,'qb18','fb18');
+  score+=gradeFill('f19',a.f19,'qb19','fb19');
+  score+=gradeFill('f20',a.f20,'qb20','fb20');
+  score+=gradeFill('f21',a.f21,'qb21','fb21');
+  score+=gradeFill('f22',a.f22,'qb22','fb22');
+  score+=gradeSelect('m23',a.m23,'qb23','fb23');
+  score+=gradeSelect('m24',a.m24,'qb24','fb24');
+  score+=gradeSelect('m25',a.m25,'qb25','fb25');
+  score+=gradeSelect('m26',a.m26,'qb26','fb26');
+  score+=gradeSelect('m27',a.m27,'qb27','fb27');
+  score+=gradeSelect('m28',a.m28,'qb28','fb28');
+  score+=gradeSelect('m29',a.m29,'qb29','fb29');
+  score+=gradeSelect('m30',a.m30,'qb30','fb30');
+  document.getElementById('grammar-score-num').textContent=score;
+  document.getElementById('grammar-score').classList.add('show');
+}
+
+// ─── READING ───────────────────────────────────────────────
+function gradeReading(){
+  let score=0;
+  const a=readingAnswers;
+  score+=gradeRadio('rq1',a.rq1,'rqb1','rfb1');
+  score+=gradeRadio('rq2',a.rq2,'rqb2','rfb2');
+  score+=gradeRadio('rq3',a.rq3,'rqb3','rfb3');
+  score+=gradeRadio('rq4',a.rq4,'rqb4','rfb4');
+  score+=gradeRadio('rq5',a.rq5,'rqb5','rfb5');
+  score+=gradeRadio('rq6',a.rq6,'rqb6','rfb6');
+  score+=gradeRadio('rq7',a.rq7,'rqb7','rfb7');
+  score+=gradeRadio('rq8',a.rq8,'rqb8','rfb8');
+  score+=gradeRadio('rq9',a.rq9,'rqb9','rfb9');
+  score+=gradeRadio('rq10',a.rq10,'rqb10','rfb10');
+  document.getElementById('reading-score-num').textContent=score;
+  document.getElementById('reading-score').classList.add('show');
+}
+
+// ─── LISTENING ─────────────────────────────────────────────
+function gradeListening(){
+  let score=0;
+  const a=listeningAnswers;
+  score+=gradeRadio('lq1',a.lq1,'lqb1','lfb1');
+  score+=gradeRadio('lq2',a.lq2,'lqb2','lfb2');
+  score+=gradeRadio('lq3',a.lq3,'lqb3','lfb3');
+  score+=gradeRadio('lq4',a.lq4,'lqb4','lfb4');
+  score+=gradeRadio('lq5',a.lq5,'lqb5','lfb5');
+  score+=gradeRadio('lq6',a.lq6,'lqb6','lfb6');
+  score+=gradeRadio('lq7',a.lq7,'lqb7','lfb7');
+  score+=gradeRadio('lq8',a.lq8,'lqb8','lfb8');
+  score+=gradeRadio('lq9',a.lq9,'lqb9','lfb9');
+  score+=gradeRadio('lq10',a.lq10,'lqb10','lfb10');
+  document.getElementById('listening-score-num').textContent=score;
+  document.getElementById('listening-score').classList.add('show');
+}
+
+// ─── WORD COUNT ────────────────────────────────────────────
+function updateWordCount(){
+  const text=(document.getElementById('comp-text').value||'').trim();
+  const words=text?text.split(/\s+/).length:0;
+  const el=document.getElementById('word-count');
+  el.textContent=words+' / 150 words';
+  el.style.color=words>150?'var(--wrong)':words>=120?'var(--correct)':'var(--text-muted)';
+}
+
+// ─── NAV SCROLL ────────────────────────────────────────────
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
